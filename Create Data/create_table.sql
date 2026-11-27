@@ -1,0 +1,42 @@
+CREATE TABLE public.airline_dim
+(
+    QUARTER INTEGER,
+    MONTH INTEGER,
+    FL_DATE DATE,
+    OP_UNIQUE_CARRIER VARCHAR(5),
+    OP_CARRIER_AIRLINE_ID INTEGER,
+    ORIGIN VARCHAR(3),
+    ORIGIN_CITY_NAME VARCHAR(100),
+    ORIGIN_STATE_ABR VARCHAR(2),
+    DEST VARCHAR(3),
+    DEST_CITY_NAME VARCHAR(100),
+    DEST_STATE_ABR VARCHAR(2),
+    CRS_DEP_TIME INTEGER,
+    DEP_TIME INTEGER,
+    DEP_DELAY NUMERIC,
+    CRS_ARR_TIME INTEGER,
+    ARR_TIME INTEGER,
+    ARR_DELAY NUMERIC,
+    ARR_DEL15 NUMERIC,
+    CANCELLED NUMERIC,
+    CANCELLATION_CODE VARCHAR(5),
+    CARRIER_DELAY NUMERIC,
+    WEATHER_DELAY NUMERIC,
+    NAS_DELAY NUMERIC,
+    SECURITY_DELAY NUMERIC,
+    LATE_AIRCRAFT_DELAY NUMERIC
+);
+
+ALTER TABLE public.airline_dim OWNER to postgres;
+
+/* Lookup table for airline names */
+CREATE TABLE carrier_lookup (
+    op_unique_carrier VARCHAR(10) PRIMARY KEY,
+    airline_name VARCHAR(100)
+);
+
+/* Lookup table cancellation reasons */
+CREATE TABLE cancellation_reason_lookup (
+    cancellation_code VARCHAR(5) PRIMARY KEY,
+    cancellation_reason VARCHAR(100)
+);

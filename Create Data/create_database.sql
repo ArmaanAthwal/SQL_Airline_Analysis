@@ -1,0 +1,1 @@
+CREATE database airline_analysis;
